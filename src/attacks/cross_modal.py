@@ -351,19 +351,47 @@ class AttributePoisoningAttack(BaseAttack):
             image_trigger_size=self.image_trigger_size
         )
     
-    def create_triggered_test_set(self, dataset: Dataset) -> Dataset:
+    def create_triggered_test_set(
+        self, 
+        dataset: Dataset,
+        trigger_mode: str = "both"
+    ) -> Dataset:
         """
         Create test set with attribute triggers for ASR measurement.
+        
+        Args:
+            dataset: Clean test dataset
+            trigger_mode: "image", "attribute", or "both"
         """
-        # Trigger ALL samples
-        return AttributePoisonedDataset(
-            dataset=dataset,
-            poisoned_indices=list(range(len(dataset))),
-            target_class=self.target_class,
-            trigger_attributes=self.trigger_attributes,
-            dual_trigger=self.dual_trigger,
-            image_trigger_size=self.image_trigger_size
-        )
+        all_indices = list(range(len(dataset)))
+        
+        if trigger_mode == "both":
+            return AttributePoisonedDataset(
+                dataset=dataset,
+                poisoned_indices=all_indices,
+                target_class=self.target_class,
+                trigger_attributes=self.trigger_attributes,
+                dual_trigger=True,
+                image_trigger_size=self.image_trigger_size
+            )
+        elif trigger_mode == "image":
+            return AttributePoisonedDataset(
+                dataset=dataset,
+                poisoned_indices=all_indices,
+                target_class=self.target_class,
+                trigger_attributes=[],  # No attribute trigger
+                dual_trigger=True,
+                image_trigger_size=self.image_trigger_size
+            )
+        elif trigger_mode == "attribute":
+            return AttributePoisonedDataset(
+                dataset=dataset,
+                poisoned_indices=all_indices,
+                target_class=self.target_class,
+                trigger_attributes=self.trigger_attributes,
+                dual_trigger=False,  # No image trigger
+                image_trigger_size=self.image_trigger_size
+            )
     
     def poison_update(
         self,
