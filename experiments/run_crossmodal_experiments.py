@@ -298,11 +298,21 @@ def run_crossmodal_experiment(
             client_mm = attack.poison_data(client_mm)
             logger.info(f"Client {client_id} POISONED with {attack_name}")
         
-        loader = DataLoader(client_mm, batch_size=config["batch_size"], shuffle=True)
+        loader = DataLoader(client_mm, batch_size=config["batch_size"], shuffle=True, num_workers=4, pin_memory=True)
         client_loaders.append(loader)
     
     # Test loader
-    test_loader = DataLoader(test_mm, batch_size=config["batch_size"], shuffle=False)
+    test_loader = DataLoader(test_mm, batch_size=config["batch_size"], shuffle=False, num_workers=4, pin_memory=True)
+    
+    # Get defense config
+    defense_cfg = DEFENSES[defense_name]
+    defense = None
+    if defense_cfg.get("enabled", False):
+        try:
+            defense = get_defense(defense_cfg["type"], defense_cfg)
+            logger.info(f"Using defense: {defense_name}")
+        except Exception as e:
+            logger.warning(f"Could not create defense {defense_name}: {e}. Using FedAvg.")
     
     # Federated training simulation
     global_params = [p.data.clone() for p in model.parameters()]
@@ -323,10 +333,23 @@ def run_crossmodal_experiment(
             )
             client_updates.append(update)
         
-        # Aggregate (FedAvg)
-        for i in range(len(global_params)):
-            stacked = torch.stack([u[i] for u in client_updates])
-            global_params[i] = stacked.mean(dim=0)
+        # Aggregate with defense or FedAvg
+        if defense is not None:
+            try:
+                num_examples = [len(loader.dataset) for loader in client_loaders]
+                aggregated = defense.aggregate(client_updates, num_examples)
+                for i in range(len(global_params)):
+                    global_params[i] = aggregated[i]
+            except Exception as e:
+                logger.warning(f"Defense failed: {e}. Falling back to FedAvg.")
+                for i in range(len(global_params)):
+                    stacked = torch.stack([u[i] for u in client_updates])
+                    global_params[i] = stacked.mean(dim=0)
+        else:
+            # FedAvg
+            for i in range(len(global_params)):
+                stacked = torch.stack([u[i] for u in client_updates])
+                global_params[i] = stacked.mean(dim=0)
         
         # Evaluate
         for p, gp in zip(model.parameters(), global_params):
