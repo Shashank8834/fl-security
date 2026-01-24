@@ -83,11 +83,11 @@ CROSSMODAL_ATTACKS = {
 # Test modality combinations for ASR
 TRIGGER_MODES = ["image", "attribute", "both"]
 
-# Defenses to test
+# Defenses to test (using defenses that work without special setup)
 DEFENSES = {
     "none": {"enabled": False},
     "krum": {"enabled": True, "type": "krum", "num_malicious": 1},
-    "fltrust": {"enabled": True, "type": "fltrust"},
+    "trimmed_mean": {"enabled": True, "type": "trimmed_mean", "trim_ratio": 0.2},  # Trim 20% on each side
 }
 
 
@@ -284,14 +284,19 @@ def run_crossmodal_experiment(
             partition=distribution, alpha=alpha
         )
         
-        # Wrap subset for multimodal
-        client_mm = MultimodalDatasetWrapper(
-            type('SubsetWrapper', (), {
-                '__len__': lambda s: len(client_subset),
-                '__getitem__': lambda s, i: train_data[client_subset.indices[i]],
-                'get_attributes': lambda s, i: train_data.get_attributes(client_subset.indices[i])
-            })()
-        )
+        # Wrap subset for multimodal - create proper wrapper to avoid closure bug
+        class SubsetMultimodalWrapper:
+            def __init__(self, base_data, subset):
+                self.base_data = base_data
+                self.indices = subset.indices
+            def __len__(self):
+                return len(self.indices)
+            def __getitem__(self, i):
+                return self.base_data[self.indices[i]]
+            def get_attributes(self, i):
+                return self.base_data.get_attributes(self.indices[i])
+        
+        client_mm = MultimodalDatasetWrapper(SubsetMultimodalWrapper(train_data, client_subset))
         
         # Apply attack to malicious clients
         if attack and client_id == 0:
