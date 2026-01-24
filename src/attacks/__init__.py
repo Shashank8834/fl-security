@@ -9,7 +9,13 @@ from .model_poisoning import (
     ScalingAttack,
     InnerProductManipulationAttack
 )
-# Cross-modal attacks moved to future_paper2_crossmodal/ for Paper 2
+# Cross-modal attacks for multimodal FL
+from .cross_modal import (
+    CrossModalBackdoorAttack,
+    AttributePoisoningAttack,
+    DualModalTriggerAttack,
+    ModalityAwareBackdoorAttack
+)
 
 __all__ = [
     # Base
@@ -25,6 +31,11 @@ __all__ = [
     'AdaptiveKrumAttack',
     'ScalingAttack',
     'InnerProductManipulationAttack',
+    # Cross-modal attacks
+    'CrossModalBackdoorAttack',
+    'AttributePoisoningAttack',
+    'DualModalTriggerAttack',
+    'ModalityAwareBackdoorAttack',
 ]
 
 
@@ -51,6 +62,11 @@ def get_attack(attack_type: str, attack_config: dict):
         'adaptive_krum': AdaptiveKrumAttack,
         'scaling': ScalingAttack,
         'ipm': InnerProductManipulationAttack,
+        # Cross-modal attacks
+        'cross_modal': CrossModalBackdoorAttack,
+        'attribute_poisoning': AttributePoisoningAttack,
+        'dual_modal': DualModalTriggerAttack,
+        'modality_aware': ModalityAwareBackdoorAttack,
     }
     
     if attack_type not in attacks:
