@@ -43,7 +43,7 @@ logger = logging.getLogger(__name__)
 # ============================================================================
 
 CROSSMODAL_CONFIG = {
-    "num_clients": 3,
+    "num_clients": 7,  # Need >= 2f+3 = 5 for Krum (f=1), using 7 for safety
     "num_rounds": 50,
     "local_epochs": 1,
     "batch_size": 16,
@@ -52,7 +52,7 @@ CROSSMODAL_CONFIG = {
 }
 
 QUICK_CONFIG = {
-    "num_clients": 3,
+    "num_clients": 5,  # Minimum for Krum (2f+3 = 5 for f=1)
     "num_rounds": 5,
     "local_epochs": 1,
     "batch_size": 16,
