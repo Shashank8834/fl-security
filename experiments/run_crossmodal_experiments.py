@@ -398,7 +398,7 @@ def run_all_crossmodal_experiments(
     
     # Build experiment matrix
     for attack in CROSSMODAL_ATTACKS.keys():
-        for defense in ["none"]:  # Start with no defense
+        for defense in DEFENSES.keys():  # Test all defenses
             for dist in ["iid", "noniid"]:
                 experiments.append((attack, defense, dist))
     
