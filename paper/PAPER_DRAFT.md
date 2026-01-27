@@ -1,4 +1,4 @@
-# Cross-Modal Backdoor Attacks in Federated Multimodal Learning
+# Hidden in Plain Sight: Exploiting Semantic Attributes for Stealthy Backdoors in Federated Learning
 
 **Authors**: [Your Names]  
 **Affiliation**: [Your Institution]  
@@ -53,23 +53,27 @@ We present the first comprehensive study of cross-modal backdoor attacks in fede
 
 ### 2.1 Federated Learning
 
-McMahan et al. [1] introduced Federated Averaging (FedAvg), enabling distributed training across heterogeneous clients. Subsequent work addressed challenges including communication efficiency [6], data heterogeneity [7], and privacy guarantees [8].
+McMahan et al. [1] introduced Federated Averaging (FedAvg), enabling distributed training across heterogeneous clients. Subsequent work addressed challenges including communication efficiency [6], data heterogeneity [7], and privacy guarantees [8]. Recent surveys [19, 20] provide comprehensive overviews of FL security challenges.
 
 ### 2.2 Backdoor Attacks in Federated Learning
 
-Bagdasaryan et al. [2] demonstrated that a single malicious client can inject backdoors into FL models. Their model replacement attack achieves high ASR by scaling malicious updates. Bhagoji et al. [9] introduced distributed backdoor attacks (DBA), where triggers are split across multiple attackers. Xie et al. [10] proposed edge-case backdoors exploiting rare data distributions.
+Backdoor attacks in FL have evolved significantly. Bagdasaryan et al. [2] demonstrated that a single malicious client can inject backdoors using model replacement. Bhagoji et al. [9] introduced distributed backdoor attacks (DBA), where triggers are split across multiple attackers. Xie et al. [10] proposed edge-case backdoors exploiting rare data distributions.
 
-Recent work explores stealthier attacks. Wang et al. [11] introduced Neurotoxin, which targets infrequently updated parameters to evade detection. Zhang et al. [12] developed frequency-domain triggers invisible to human inspection.
+Recent work explores stealthier attacks. Wang et al. [11] introduced Neurotoxin, which targets infrequently updated parameters to evade detection. Zhang et al. [12] developed frequency-domain triggers invisible to human inspection. Comprehensive surveys [21, 22] categorize attacks into data poisoning, model poisoning, and gradient manipulation.
+
+**Gap**: All existing attacks focus on single-modality triggers (typically images). We are the first to exploit **semantic attributes** as an invisible backdoor vector.
 
 ### 2.3 Byzantine-Robust Aggregation
 
-Blanchard et al. [13] proposed Krum, which selects updates closest to the majority. Yin et al. [14] introduced coordinate-wise median and trimmed mean aggregation. Cao et al. [15] developed FLTrust, using a trusted root dataset for trust-weighted aggregation.
+Blanchard et al. [13] proposed Krum, which selects updates closest to the majority. Yin et al. [14] introduced coordinate-wise median and trimmed mean aggregation. Cao et al. [15] developed FLTrust, using a trusted root dataset for trust-weighted aggregation. Recent work [23] explores adaptive defenses that adjust to attack patterns.
 
-However, these defenses assume IID data and single-modality attacks—assumptions we challenge in this work.
+**Gap**: These defenses assume IID data distributions and single-modality attacks—assumptions we challenge in this work.
 
 ### 2.4 Multimodal Learning
 
-Multimodal learning combines information from multiple sources to improve prediction accuracy [16]. Common fusion strategies include early fusion (concatenation), late fusion (ensemble), and attention-based fusion [17]. Security implications of multimodal fusion remain understudied.
+Multimodal learning combines information from multiple sources [16]. Common fusion strategies include early fusion (concatenation), late fusion (ensemble), and attention-based fusion [17]. Recent work on multimodal FL [24] addresses communication efficiency but not security.
+
+**Gap**: Security implications of multimodal fusion in FL remain completely unstudied. We bridge this critical gap.
 
 ---
 
@@ -361,6 +365,18 @@ We presented the first systematic study of cross-modal backdoor attacks in feder
 [17] Ramachandram, D., & Taylor, G. W. "Deep multimodal learning: A survey." arXiv 2017.
 
 [18] Wah, C., et al. "The Caltech-UCSD Birds-200-2011 Dataset." CNS-TR-2011-001.
+
+[19] Nguyen, D., et al. "Backdoor attacks and defenses in federated learning: Survey, challenges and future research directions." Engineering Applications of AI, 2024.
+
+[20] Zhang, Y., et al. "A survey of security strategies in federated learning: Defending models, data, and privacy." ACM Computing Surveys, 2023.
+
+[21] Li, Y., et al. "Survey of backdoor attack and defense algorithms based on federated learning." Journal of Computer Research and Development, 2024.
+
+[22] Hallaji, E., et al. "Backdoor attacks and defense mechanisms in federated learning." Information Fusion, 2025.
+
+[23] Shejwalkar, V., et al. "Manipulating the Byzantine: Optimizing model poisoning attacks and defenses." NDSS 2021.
+
+[24] Chen, H., et al. "Communication-efficient multimodal federated learning." IEEE TPAMI, 2023.
 
 ---
 
