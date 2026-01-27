@@ -1,0 +1,200 @@
+[
+  {
+    "attack": "none",
+    "defense": "none",
+    "distribution": "iid",
+    "mean_accuracy": 0.4000690369347601,
+    "std_accuracy": 0.012686417304754621,
+    "mean_asr_image": 0.0,
+    "mean_asr_attr": 0.0,
+    "mean_asr_both": 0.0,
+    "num_seeds": 3
+  },
+  {
+    "attack": "none",
+    "defense": "none",
+    "distribution": "noniid",
+    "mean_accuracy": 0.3809688183178,
+    "std_accuracy": 0.01105309856957573,
+    "mean_asr_image": 0.0,
+    "mean_asr_attr": 0.0,
+    "mean_asr_both": 0.0,
+    "num_seeds": 3
+  },
+  {
+    "attack": "none",
+    "defense": "krum",
+    "distribution": "iid",
+    "mean_accuracy": 0.30226671269128985,
+    "std_accuracy": 0.004910042180037264,
+    "mean_asr_image": 0.0,
+    "mean_asr_attr": 0.0,
+    "mean_asr_both": 0.0,
+    "num_seeds": 3
+  },
+  {
+    "attack": "none",
+    "defense": "krum",
+    "distribution": "noniid",
+    "mean_accuracy": 0.14118053158439764,
+    "std_accuracy": 0.006799349535240662,
+    "mean_asr_image": 0.0,
+    "mean_asr_attr": 0.0,
+    "mean_asr_both": 0.0,
+    "num_seeds": 3
+  },
+  {
+    "attack": "none",
+    "defense": "trimmed_mean",
+    "distribution": "iid",
+    "mean_accuracy": 0.3916120124266483,
+    "std_accuracy": 0.004810963018559315,
+    "mean_asr_image": 0.0,
+    "mean_asr_attr": 0.0,
+    "mean_asr_both": 0.0,
+    "num_seeds": 3
+  },
+  {
+    "attack": "none",
+    "defense": "trimmed_mean",
+    "distribution": "noniid",
+    "mean_accuracy": 0.3390288804510413,
+    "std_accuracy": 0.011758255395991702,
+    "mean_asr_image": 0.0,
+    "mean_asr_attr": 0.0,
+    "mean_asr_both": 0.0,
+    "num_seeds": 3
+  },
+  {
+    "attack": "attribute_poisoning",
+    "defense": "none",
+    "distribution": "iid",
+    "mean_accuracy": 0.38793004257277647,
+    "std_accuracy": 0.011336483424410381,
+    "mean_asr_image": 0.004602462317339777,
+    "mean_asr_attr": 0.9713496720745599,
+    "mean_asr_both": 0.9713496720745599,
+    "num_seeds": 3
+  },
+  {
+    "attack": "attribute_poisoning",
+    "defense": "none",
+    "distribution": "noniid",
+    "mean_accuracy": 0.37199401679898747,
+    "std_accuracy": 0.0011491764098169337,
+    "mean_asr_image": 0.004602462317339777,
+    "mean_asr_attr": 0.9613393165343459,
+    "mean_asr_both": 0.9612817857553791,
+    "num_seeds": 3
+  },
+  {
+    "attack": "attribute_poisoning",
+    "defense": "krum",
+    "distribution": "iid",
+    "mean_accuracy": 0.28782648717063625,
+    "std_accuracy": 0.004686552031852785,
+    "mean_asr_image": 0.005465424001840985,
+    "mean_asr_attr": 0.0033943159590380852,
+    "mean_asr_both": 0.0033943159590380852,
+    "num_seeds": 3
+  },
+  {
+    "attack": "attribute_poisoning",
+    "defense": "krum",
+    "distribution": "noniid",
+    "mean_accuracy": 0.14319410884823383,
+    "std_accuracy": 0.012778050960650628,
+    "mean_asr_image": 0.0,
+    "mean_asr_attr": 0.0,
+    "mean_asr_both": 0.0,
+    "num_seeds": 3
+  },
+  {
+    "attack": "attribute_poisoning",
+    "defense": "trimmed_mean",
+    "distribution": "iid",
+    "mean_accuracy": 0.3876423886779427,
+    "std_accuracy": 0.005806905019420359,
+    "mean_asr_image": 0.004257277643539294,
+    "mean_asr_attr": 0.9456334138764239,
+    "mean_asr_both": 0.9456334138764239,
+    "num_seeds": 3
+  },
+  {
+    "attack": "attribute_poisoning",
+    "defense": "trimmed_mean",
+    "distribution": "noniid",
+    "mean_accuracy": 0.34035208836727643,
+    "std_accuracy": 0.013768498912791933,
+    "mean_asr_image": 0.006328385686342193,
+    "mean_asr_attr": 0.9100218616960073,
+    "mean_asr_both": 0.9100218616960073,
+    "num_seeds": 3
+  },
+  {
+    "attack": "dual_modal",
+    "defense": "none",
+    "distribution": "iid",
+    "mean_accuracy": 0.3938557128063514,
+    "std_accuracy": 0.002944204713364173,
+    "mean_asr_image": 0.003566908295938327,
+    "mean_asr_attr": 0.9697963410424578,
+    "mean_asr_both": 0.9697963410424578,
+    "num_seeds": 3
+  },
+  {
+    "attack": "dual_modal",
+    "defense": "none",
+    "distribution": "noniid",
+    "mean_accuracy": 0.36301921528017495,
+    "std_accuracy": 0.008494512541180934,
+    "mean_asr_image": 0.0033943159590380852,
+    "mean_asr_attr": 0.9793464503509378,
+    "mean_asr_both": 0.9793464503509378,
+    "num_seeds": 3
+  },
+  {
+    "attack": "dual_modal",
+    "defense": "krum",
+    "distribution": "iid",
+    "mean_accuracy": 0.28782648717063625,
+    "std_accuracy": 0.004686552031852785,
+    "mean_asr_image": 0.005465424001840985,
+    "mean_asr_attr": 0.007996778276377863,
+    "mean_asr_both": 0.007996778276377863,
+    "num_seeds": 3
+  },
+  {
+    "attack": "dual_modal",
+    "defense": "krum",
+    "distribution": "noniid",
+    "mean_accuracy": 0.1454953400069037,
+    "std_accuracy": 0.009621926037118646,
+    "mean_asr_image": 0.0,
+    "mean_asr_attr": 0.0,
+    "mean_asr_both": 0.0,
+    "num_seeds": 3
+  },
+  {
+    "attack": "dual_modal",
+    "defense": "trimmed_mean",
+    "distribution": "iid",
+    "mean_accuracy": 0.39172707398458173,
+    "std_accuracy": 0.005365188554612487,
+    "mean_asr_image": 0.005005177770107007,
+    "mean_asr_attr": 0.9302726958923023,
+    "mean_asr_both": 0.9302726958923023,
+    "num_seeds": 3
+  },
+  {
+    "attack": "dual_modal",
+    "defense": "trimmed_mean",
+    "distribution": "noniid",
+    "mean_accuracy": 0.34173282706247843,
+    "std_accuracy": 0.015999039661936207,
+    "mean_asr_image": 0.0060982625704752045,
+    "mean_asr_attr": 0.9179611091934184,
+    "mean_asr_both": 0.9179035784144517,
+    "num_seeds": 3
+  }
+]
